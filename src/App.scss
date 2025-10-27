@@ -1,0 +1,561 @@
+:root {
+  --color-gray: #515151;
+  --color-green: #32f6c5;
+  --border-color: #d5d5d5;
+  --button-bg-color: #ededed;
+  --button-content-color: #000;
+  --button-hover-bg-color: #dadada;
+  --button-focus-ring-color: #0a0aff;
+
+  --ui-border-radius: 16px;
+
+  --sm-screen-breakpoint: 375px; // 480?
+  --md-screen-breakpoint: 768px;
+  --lg-screen-breakpoint: 1400px;
+
+  --sm-content-breakpoint: 360px;
+  --md-content-breakpoint: 720px;
+  --lg-content-breakpoint: 960px;
+
+  --ionic-timing-curve: cubic-bezier(0.32, 0.72, 0, 1);
+  --material-timing-curve: cubic-bezier(0.2, 0, 0, 1);
+}
+// TODO: add dark mode colors
+// @media (prefers-color-scheme: dark) {
+//   :root {
+
+//   }
+// }
+
+.page-header {
+  background-color: var(--page-header-bg-color);
+  padding: 3rem 1.625rem;
+  h1 {
+    margin: 0;
+    color: var(--page-header-content-color, #fff);
+    font-family: "Red Hat Display";
+    font-size: 1.75rem;
+    font-style: normal;
+    font-weight: 900;
+    line-height: normal;
+  }
+}
+
+.page-grid {
+  --content-max-width: 60rem;
+  --padding-inline: 1.5rem;
+
+  display: grid;
+  grid-template-columns:
+    [full-width-start] minmax(var(--padding-inline), 1fr)
+    [content-start] min(
+      100% - (var(--padding-inline) * 2),
+      var(--content-max-width)
+    )
+    [content-end] minmax(var(--padding-inline), 1fr)
+    [full-width-end];
+  row-gap: 3.375rem;
+
+  @media (width < 768px) {
+    --padding-inline: 0.5rem;
+    row-gap: 2.5rem;
+  }
+  @media (width < 480px) {
+    row-gap: 1rem;
+  }
+}
+
+.page-grid > :not(.full-width),
+.full-width > :not(.full-width) {
+  grid-column: content;
+}
+
+.page-grid > .full-width {
+  grid-column: full-width;
+  display: grid;
+  grid-template-columns: inherit;
+}
+
+.content {
+  display: grid;
+  align-self: stretch;
+  row-gap: 3.375rem;
+
+  @media (width < 768px) {
+    row-gap: 2.5rem;
+    margin-top: 2rem;
+  }
+  @media (width < 480px) {
+    row-gap: 1rem;
+    margin-top: 0.5rem;
+  }
+}
+
+.event-list {
+  display: grid;
+  gap: 1rem;
+  container-type: inline-size;
+  container-name: event-list;
+  align-self: stretch;
+  margin-top: 3.375rem;
+
+  // @media (max-width: 768px) {
+  //   grid-template-columns: 1fr 1fr;
+  // }
+  // TODO: fix magic number
+  @media (width < 720px) {
+    margin-top: 2rem;
+    gap: 2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (width < 480px) {
+    margin-top: 0.5rem;
+    grid-template-columns: 1fr;
+  }
+  &.pinned-list {
+    display: grid;
+    gap: 1rem;
+    padding: 0.5rem;
+    grid-auto-flow: column;
+    grid-auto-columns: 180px;
+    overflow-x: auto;
+  }
+}
+
+.calendar-date-widget {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 96px;
+  height: 108px;
+  margin: var(--padding-inline, 1.5rem);
+  border-radius: calc(var(--ui-border-radius) / 2);
+  border: 1px solid var(--border-color);
+  background-color: white;
+  box-shadow: 0 4px 8px -2px rgba(16, 24, 40, 0.1),
+    0 2px 4px -2px rgba(16, 24, 40, 0.06);
+  > * {
+    margin: 0;
+  }
+  .color-bar {
+    background-color: var(--color-green);
+    height: 6px;
+    width: 100%;
+    border-top-left-radius: calc(var(--ui-border-radius) / 2);
+    border-top-right-radius: calc(var(--ui-border-radius) / 2);
+    margin-bottom: calc(1.125rem - 6px);
+  }
+  .month {
+    color: var(--color-gray);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.4875rem;
+    text-transform: uppercase;
+    font-family: "Red Hat Text", sans-serif;
+  }
+  .day {
+    color: black;
+    font-size: var(--Xxl, 2.25rem);
+    font-weight: 900;
+    line-height: normal;
+    font-family: "Red Hat Display", sans-serif;
+  }
+}
+
+.event-list-item {
+  --hover-padding: 0.5rem;
+  --grid-gap: 1rem;
+
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns:
+    [img-start] minmax(275px, 350px) [img-end]
+    var(--grid-gap) [details-start] 1fr [details-end];
+  border-radius: calc(var(--ui-border-radius) + var(--hover-padding));
+  cursor: pointer;
+  text-decoration: none;
+  background-color: transparent;
+  border: transparent;
+  outline: none;
+  padding: 0;
+
+  img {
+    width: 100%;
+    aspect-ratio: 7/4;
+    display: block;
+    background: lightgray 50% / cover no-repeat;
+    background-repeat: no-repeat;
+    object-fit: cover;
+    background-position: top center;
+    font-style: italic;
+    border-radius: var(--ui-border-radius);
+    grid-area: img;
+  }
+  .event-details {
+    grid-area: details;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-block: 1rem;
+    align-self: stretch;
+
+    color: var(--button-content-color);
+    text-align: start;
+    text-overflow: ellipsis;
+    font-family: "Red Hat Text", sans-serif;
+    font-size: 1.125rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.9125rem;
+    h3 {
+      text-overflow: ellipsis;
+      font-family: "Red Hat Display", sans-serif;
+      font-size: 1.75rem;
+      font-weight: 900;
+      max-width: calc(100% - (96px + (var(--padding-inline) * 2)));
+    }
+
+    > * {
+      margin: 0;
+    }
+  }
+  .calendar-date-widget {
+    grid-area: details;
+    place-self: start end;
+  }
+  .pin-icon {
+    display: none;
+  }
+
+  scale: 1;
+  transition-behavior: allow-discrete;
+  transition: all 0.15s ease;
+  &:hover {
+    transition-delay: 0.125s;
+    padding: var(--hover-padding);
+    margin: calc(-1 * var(--hover-padding));
+    background-color: var(--button-bg-color);
+  }
+  &:focus-visible {
+    outline: 4px solid var(--button-focus-ring-color);
+  }
+  &:active {
+    transition-delay: 0s;
+    --hover-padding: 0.75rem;
+    transform: scale(0.99);
+  }
+
+  @container event-list (max-width: 720px) {
+    grid-template-rows:
+      [img-start] auto [img-end]
+      var(--grid-gap) [details-start] 1fr [details-end];
+    grid-template-columns: auto;
+
+    .event-details {
+      padding-block: 0px;
+      gap: 0;
+      h3 {
+        max-width: 100%;
+        font-size: 1.25rem;
+      }
+    }
+    .calendar-date-widget {
+      grid-area: img;
+      place-self: start;
+      width: 60px;
+      height: 60px;
+      .color-bar {
+        margin-bottom: calc(0.6875rem - 6px);
+      }
+      .month {
+        font-size: 0.6875rem;
+        line-height: 1.16875rem;
+      }
+      .day {
+        font-size: 1.125rem;
+        font-weight: 700;
+      }
+    }
+    .pin-icon {
+      display: none;
+    }
+  }
+}
+
+.pinned-list .event-list-item.pinned {
+  grid-template-rows:
+    [img-start] auto [img-end]
+    var(--grid-gap) [details-start] 1fr [details-end];
+  grid-template-columns: auto;
+
+  .event-details {
+    padding-block: 0px;
+    gap: 0;
+    h3 {
+      min-width: 180px;
+      max-width: 100%;
+      text-overflow: ellipsis;
+      font-family: "Red Hat Text";
+      font-size: var(--Md, 0.875rem);
+      font-style: normal;
+      font-weight: 700;
+      line-height: 1.4875rem;
+    }
+    font-family: "Red Hat Text";
+    font-size: var(--Md, 0.875rem);
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.4875rem;
+  }
+  .calendar-date-widget {
+    display: none;
+  }
+  .pin-icon {
+    color: black;
+    background-color: white;
+    border-radius: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+    margin: 0.5rem;
+    grid-area: img;
+    place-self: start end;
+    .svg-icon {
+      height: 14px;
+      width: 14px;
+    }
+  }
+}
+
+dialog.event-details-modal {
+  &[open] {
+    
+    position: fixed;
+    inset: 0 0 0 0;
+    margin: auto;
+    opacity: 1;
+    scale: 1;
+    filter: blur(0px);
+    transform-origin: bottom center;
+    &::backdrop {
+      transition: 0.25s ease;
+      transition-property: opacity display overlay;
+      transition-behavior: allow-discrete;
+      background-color: black;
+      opacity: 0.25;
+    }
+
+    
+    @starting-style {
+      opacity: 0;
+      scale: 0.93;
+      translate: 0 100%;
+      filter: blur(4px);
+      &::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+
+  --modal-grid-gap: 2rem;
+  --modal-content-padding: 3rem;
+
+  border: none;
+  background-color: white;
+  border-radius: var(--ui-border-radius);
+  box-shadow: 0 12px 16px -4px rgba(16, 24, 40, 0.08),
+    0 4px 6px -2px rgba(16, 24, 40, 0.03);
+  overflow: clip;
+  padding: 0;
+
+  max-width: 568px;
+  display: grid;
+  grid-template-rows:
+    [image-start] auto [image-end]
+    [info-start] minmax(0, 1fr) [info-end]
+    [footer-start] auto [footer-end];
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "image"
+    "info"
+    "footer";
+  
+  img {
+    grid-area: image;
+    width: 100%;
+    max-height: 330px;
+    display: block;
+    background: lightgray 50% / cover no-repeat;
+    background-repeat: no-repeat;
+    object-fit: cover;
+    background-position: top center;
+    font-style: italic;
+  }
+  .actions {
+    grid-area: image;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    place-self: start end;
+    gap: 1rem;
+    margin: 1.5rem;
+  }
+  .event-info {
+    margin: var(--modal-content-padding, 1.5rem);
+    grid-area: info;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-self: stretch;
+    color: black;
+    overflow-y: auto;
+    max-height: 188px;
+
+    > * {
+      opacity: 0;
+      animation: enter 0.2s ease forwards;
+      animation-delay: calc(sibling-index() * 0.12s);
+    }
+  }
+  .event-header {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    align-self: stretch;
+  }
+  .calendar-date-widget {
+    margin: 0;
+  }
+  .event-details {
+    display: flex;
+    flex-direction: column;
+    padding-block: 0px;
+    gap: 0;
+    align-self: stretch;
+
+    text-align: start;
+    text-overflow: ellipsis;
+    font-family: "Red Hat Text", sans-serif;
+    font-size: 1.125rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.9125rem;
+    h3 {
+      text-overflow: ellipsis;
+      font-family: "Red Hat Display", sans-serif;
+      font-size: 1.75rem;
+      font-weight: 900;
+      max-width: calc(100% - (96px + (var(--padding-inline) * 2)));
+    }
+  }
+  .event-description {
+    color: black;
+  }
+  .modal-footer {
+    grid-area: footer;
+    display: flex;
+    padding: 1.5rem;
+    background-color: white; /* Ensure footer has a solid background */
+  }
+
+  transition: opacity 0.3s, scale 0.3s, translate 0.3s, filter 0.3s,
+    display 0.3s allow-discrete;
+  transition-timing-function: var(--ionic-timing-curve);
+}
+
+button.base {
+  cursor: pointer;
+  text-decoration: none;
+  background-color: transparent;
+  border: transparent;
+  outline: none;
+  padding: 0;
+  height: 3.5rem;
+  padding: 1.125rem 1.75rem;
+  border-radius: 3rem;
+  background-color: var(--button-bg-color);
+  color: var(--button-content-color);
+
+  font-family: "Red Hat Text", sans-serif;
+  font-size: var(--Md, 0.875rem);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.4875rem;
+  text-align: center;
+
+  scale: 1;
+  transform-origin: bottom center;
+  transition-behavior: allow-discrete;
+  transition: all 0.15s cubic-bezier(0.2, 0, 0, 1);
+  &:hover {
+    background-color: var(--button-bg-color);
+    &.done {
+      background-color: var(--button-hover-bg-color);
+    }
+  }
+  &:focus-visible {
+    outline: 4px solid var(--button-focus-ring-color);
+  }
+  &:active {
+    transition-delay: 0s;
+    transform: scale(0.99);
+  }
+  &.done {
+      width: 100%;
+  }
+  &.pin {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem 0.6875rem 1rem;
+    height: 2.5rem;
+    border-radius: 2.75rem;
+    background-color: white;
+    transition-behavior: allow-discrete;
+    .label {
+      opacity: 1;
+      filter: blur(0px);
+      transition: opacity 0.2s ease, filter 0.2s ease;
+
+      @starting-style {
+        opacity: 0.5;
+        filter: blur(2px);
+      }
+    }
+    .svg-icon {
+      height: 14px;
+      width: 14px;
+      font-size: 14px;
+    }
+  }
+  &.icon {
+    display: flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    justify-content: center;
+    align-items: center;
+    padding: 0.5rem;
+    border-radius: 2.75rem;
+    &.close {
+      background-color: white;
+    }
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0.8;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
