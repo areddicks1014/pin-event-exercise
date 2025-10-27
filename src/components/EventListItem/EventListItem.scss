@@ -1,0 +1,119 @@
+.event-list-item {
+  --hover-padding: 0.5rem;
+  --grid-gap: 1rem;
+
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns:
+    [img-start] minmax(275px, 350px) [img-end]
+    var(--grid-gap) [details-start] 1fr [details-end];
+  border-radius: calc(var(--ui-border-radius) + var(--hover-padding));
+  cursor: pointer;
+  text-decoration: none;
+  background-color: transparent;
+  border: transparent;
+  outline: none;
+  padding: 0;
+
+  img {
+    width: 100%;
+    aspect-ratio: 7/4;
+    display: block;
+    background: lightgray 50% / cover no-repeat;
+    background-repeat: no-repeat;
+    object-fit: cover;
+    background-position: top center;
+    font-style: italic;
+    border-radius: var(--ui-border-radius);
+    grid-area: img;
+  }
+  .event-details {
+    grid-area: details;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-block: 1rem;
+    align-self: stretch;
+
+    color: var(--button-content-color);
+    text-align: start;
+    text-overflow: ellipsis;
+    font-family: "Red Hat Text", sans-serif;
+    font-size: 1.125rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.9125rem;
+    h3 {
+      text-overflow: ellipsis;
+      font-family: "Red Hat Display", sans-serif;
+      font-size: 1.75rem;
+      font-weight: 900;
+      max-width: calc(100% - (96px + (var(--padding-inline) * 2)));
+    }
+
+    > * {
+      margin: 0;
+    }
+  }
+  .calendar-date-widget {
+    grid-area: details;
+    place-self: start end;
+  }
+  .pin-icon {
+    display: none;
+  }
+
+  scale: 1;
+  transition-behavior: allow-discrete;
+  transition: all 0.15s ease;
+  &:hover {
+    transition-delay: 0.125s;
+    padding: var(--hover-padding);
+    margin: calc(-1 * var(--hover-padding));
+    background-color: var(--button-bg-color);
+  }
+  &:focus-visible {
+    outline: 4px solid var(--button-focus-ring-color);
+  }
+  &:active {
+    transition-delay: 0s;
+    --hover-padding: 0.75rem;
+    transform: scale(0.99);
+  }
+
+  @container event-list (max-width: 720px) {
+    grid-template-rows:
+      [img-start] auto [img-end]
+      var(--grid-gap) [details-start] 1fr [details-end];
+    grid-template-columns: auto;
+
+    .event-details {
+      padding-block: 0px;
+      gap: 0;
+      h3 {
+        max-width: 100%;
+        font-size: 1.25rem;
+      }
+    }
+    .calendar-date-widget {
+      grid-area: img;
+      place-self: start;
+      width: 60px;
+      height: 60px;
+      .color-bar {
+        margin-bottom: calc(0.6875rem - 6px);
+      }
+      .month {
+        font-size: 0.6875rem;
+        line-height: 1.16875rem;
+      }
+      .day {
+        font-size: 1.125rem;
+        font-weight: 700;
+      }
+    }
+    .pin-icon {
+      display: none;
+    }
+  }
+}

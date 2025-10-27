@@ -1,0 +1,39 @@
+.calendar-date-widget {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 96px;
+  height: 108px;
+  margin: var(--padding-inline, 1.5rem);
+  border-radius: calc(var(--ui-border-radius) / 2);
+  border: 1px solid var(--border-color);
+  background-color: white;
+  box-shadow: 0 4px 8px -2px rgba(16, 24, 40, 0.1),
+    0 2px 4px -2px rgba(16, 24, 40, 0.06);
+  > * {
+    margin: 0;
+  }
+  .color-bar {
+    background-color: var(--color-green);
+    height: 6px;
+    width: 100%;
+    border-top-left-radius: calc(var(--ui-border-radius) / 2);
+    border-top-right-radius: calc(var(--ui-border-radius) / 2);
+    margin-bottom: calc(1.125rem - 6px);
+  }
+  .month {
+    color: var(--color-gray);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.4875rem;
+    text-transform: uppercase;
+    font-family: "Red Hat Text", sans-serif;
+  }
+  .day {
+    color: black;
+    font-size: var(--Xxl, 2.25rem);
+    font-weight: 900;
+    line-height: normal;
+    font-family: "Red Hat Display", sans-serif;
+  }
+}

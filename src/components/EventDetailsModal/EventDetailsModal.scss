@@ -1,0 +1,135 @@
+dialog.event-details-modal {
+  &[open] {
+    
+    position: fixed;
+    inset: 0 0 0 0;
+    margin: auto;
+    opacity: 1;
+    scale: 1;
+    filter: blur(0px);
+    transform-origin: bottom center;
+    &::backdrop {
+      transition: 0.25s ease;
+      transition-property: opacity display overlay;
+      transition-behavior: allow-discrete;
+      background-color: black;
+      opacity: 0.25;
+    }
+
+    
+    @starting-style {
+      opacity: 0;
+      scale: 0.93;
+      translate: 0 -100%;
+      filter: blur(4px);
+      &::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+
+  --modal-grid-gap: 2rem;
+  --modal-content-padding: 3rem;
+
+  border: none;
+  background-color: white;
+  border-radius: var(--ui-border-radius);
+  box-shadow: 0 12px 16px -4px rgba(16, 24, 40, 0.08),
+    0 4px 6px -2px rgba(16, 24, 40, 0.03);
+  overflow: clip;
+  padding: 0;
+
+  max-width: 568px;
+  display: grid;
+  grid-template-rows:
+    [image-start] auto [image-end]
+    [info-start] minmax(0, 1fr) [info-end]
+    [footer-start] auto [footer-end];
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "image"
+    "info"
+    "footer";
+  
+  img {
+    grid-area: image;
+    width: 100%;
+    max-height: 330px;
+    display: block;
+    background: lightgray 50% / cover no-repeat;
+    background-repeat: no-repeat;
+    object-fit: cover;
+    background-position: top center;
+    font-style: italic;
+  }
+  .actions {
+    grid-area: image;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    place-self: start end;
+    gap: 1rem;
+    margin: 1.5rem;
+  }
+  .event-info {
+    margin: var(--modal-content-padding, 1.5rem);
+    grid-area: info;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-self: stretch;
+    color: black;
+    overflow-y: auto;
+    max-height: 188px;
+
+    > * {
+      opacity: 0;
+      animation: enter 0.2s ease forwards;
+      animation-delay: calc(sibling-index() * 0.12s);
+    }
+  }
+  .event-header {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    align-self: stretch;
+  }
+  .calendar-date-widget {
+    margin: 0;
+  }
+  .event-details {
+    display: flex;
+    flex-direction: column;
+    padding-block: 0px;
+    gap: 0;
+    align-self: stretch;
+
+    text-align: start;
+    text-overflow: ellipsis;
+    font-family: "Red Hat Text", sans-serif;
+    font-size: 1.125rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.9125rem;
+    h3 {
+      text-overflow: ellipsis;
+      font-family: "Red Hat Display", sans-serif;
+      font-size: 1.75rem;
+      font-weight: 900;
+      max-width: calc(100% - (96px + (var(--padding-inline) * 2)));
+    }
+  }
+  .event-description {
+    color: black;
+  }
+  .modal-footer {
+    grid-area: footer;
+    display: flex;
+    padding: 1.5rem;
+    background-color: white; /* Ensure footer has a solid background */
+  }
+
+  transition: opacity 0.3s, scale 0.3s, translate 0.3s, filter 0.3s,
+    display 0.3s allow-discrete;
+  transition-timing-function: var(--ionic-timing-curve);
+}
