@@ -33,6 +33,8 @@ function App() {
   const currentSelectedEvent = events.find(e => e.name === selectedEvent?.name) || null;
 
   const pinnedEvents = events.filter((event) => event.pinned);
+  const sortedEvents = events.sort((a, b) => a.time.getTime() - b.time.getTime());
+
 
   useEffect(() => {
     console.log('events', events);
@@ -80,7 +82,7 @@ function App() {
           <h2>Events</h2>
           <div className="event-list">
             { events &&
-              events.map((event) => 
+              sortedEvents.sort((a, b) => a.time.getTime() - b.time.getTime()).map((event) => 
                 <EventListItem onItemClick={() => handleEventClick(event)} event={event} key={event.name} ></EventListItem>
             )}
           </div>
