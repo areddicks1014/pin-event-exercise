@@ -43,9 +43,9 @@ const EventDetailsModal = forwardRef<HTMLDialogElement, EventDetailsModalProps>(
             <div className="event-header">
               <CalendarDateWidget date={event.time} size="large"></CalendarDateWidget>
               <div className="event-details">
-                <h1>{event.name}</h1>
-                <p>{event.time.toLocaleString()}</p>
-                <p>{event.location}</p>
+                <h1 className="name">{event.name}</h1>
+                <p className="date">{event.time.toLocaleString()}</p>
+                <p className="location">{event.location}</p>
               </div>
             </div>
             <div className="event-description">

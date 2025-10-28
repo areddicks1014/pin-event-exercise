@@ -1,9 +1,19 @@
 .calendar-date-widget {
+  --cal-height: 108px;
+  --cal-width: 96px;
+  --cal-month-fs: 0.875rem;
+  --cal-month-fw: 700;
+  --cal-month-lh: 1.4875rem;
+  --cal-day-fs: 2.25rem;
+  --cal-day-fw: 900;
+  --cal-day-lh: normal;
+
+
   display: flex;
   align-items: center;
   flex-direction: column;
-  width: 96px;
-  height: 108px;
+  width: var(--cal-width);
+  height: var(--cal-height);
   margin: var(--padding-inline, 1.5rem);
   border-radius: calc(var(--ui-border-radius) / 2);
   border: 1px solid var(--border-color);
@@ -23,17 +33,17 @@
   }
   .month {
     color: var(--color-gray);
-    font-size: 0.875rem;
-    font-weight: 700;
-    line-height: 1.4875rem;
+    font-size: var(--cal-month-fs);
+    font-weight: var(--cal-month-fw);
+    line-height: var(--cal-month-lh);
     text-transform: uppercase;
     font-family: "Red Hat Text", sans-serif;
   }
   .day {
     color: black;
-    font-size: var(--Xxl, 2.25rem);
-    font-weight: 900;
-    line-height: normal;
+    font-size: var(--cal-day-fs);
+    font-weight: var(--cal-day-fw);
+    line-height: var(--cal-day-lh);
     font-family: "Red Hat Display", sans-serif;
   }
 }

@@ -1,6 +1,12 @@
 dialog.event-details-modal {
+  --modal-grid-gap: 2rem;
+  --modal-content-padding: 2rem;
+  --modal-footer-padding: 1.5rem;
+  --modal-actions-padding: 1.5rem;
+  --open-anim-duration: 0.5s;
+
   &[open] {
-    
+    display: grid;
     position: fixed;
     inset: 0 0 0 0;
     margin: auto;
@@ -20,7 +26,7 @@ dialog.event-details-modal {
     @starting-style {
       opacity: 0;
       scale: 0.93;
-      translate: 0 -100%;
+      translate: 0 100%;
       filter: blur(4px);
       &::backdrop {
         opacity: 0;
@@ -28,23 +34,17 @@ dialog.event-details-modal {
     }
   }
 
-  --modal-grid-gap: 2rem;
-  --modal-content-padding: 3rem;
-
   border: none;
   background-color: white;
   border-radius: var(--ui-border-radius);
   box-shadow: 0 12px 16px -4px rgba(16, 24, 40, 0.08),
     0 4px 6px -2px rgba(16, 24, 40, 0.03);
-  overflow: clip;
   padding: 0;
+  timeline-scope: --event-info-timeline;
 
+  height: 100%;
   max-width: 568px;
-  display: grid;
-  grid-template-rows:
-    [image-start] auto [image-end]
-    [info-start] minmax(0, 1fr) [info-end]
-    [footer-start] auto [footer-end];
+  grid-template-rows: auto 1fr auto;
   grid-template-columns: 1fr;
   grid-template-areas:
     "image"
@@ -69,10 +69,11 @@ dialog.event-details-modal {
     align-items: center;
     place-self: start end;
     gap: 1rem;
-    margin: 1.5rem;
+    margin: var(--modal-actions-padding);
   }
   .event-info {
     margin: var(--modal-content-padding, 1.5rem);
+    margin-bottom: calc(var(--modal-content-padding) - var(--modal-footer-padding));
     grid-area: info;
     display: flex;
     flex-direction: column;
@@ -80,11 +81,12 @@ dialog.event-details-modal {
     align-self: stretch;
     color: black;
     overflow-y: auto;
-    max-height: 188px;
+    overscroll-behavior: contain;
+    scroll-timeline-name: --event-info-timeline;
 
     > * {
       opacity: 0;
-      animation: enter 0.2s ease forwards;
+      animation: enter 0.5s ease forwards;
       animation-delay: calc(sibling-index() * 0.12s);
     }
   }
@@ -93,9 +95,24 @@ dialog.event-details-modal {
     flex-direction: row;
     gap: 1.5rem;
     align-self: stretch;
+    position: fixed;
+    width: calc(100% - (var(--modal-content-padding) * 2));
+    z-index: 10;
+    background-color: white;
+    padding-bottom: 0.5rem;
   }
   .calendar-date-widget {
     margin: 0;
+    animation: shrinkCal linear both;
+    .color-bar {
+      animation: shrinkCalBar linear both;
+    }
+    .month {
+      animation: shrinkCalMonth linear both;
+    }
+    .day {
+      animation: shrinkCalDay linear both;
+    }
   }
   .event-details {
     display: flex;
@@ -111,25 +128,114 @@ dialog.event-details-modal {
     font-style: normal;
     font-weight: 500;
     line-height: 1.9125rem;
-    h3 {
+    h1.name {
       text-overflow: ellipsis;
       font-family: "Red Hat Display", sans-serif;
       font-size: 1.75rem;
       font-weight: 900;
       max-width: calc(100% - (96px + (var(--padding-inline) * 2)));
+      animation: shrinkName linear both;
+    }
+    p.location {
+      animation: fadeText linear both;
+    }
+    p.date {
+      animation: shrinkText linear both;
     }
   }
   .event-description {
+    margin-top: 8rem;
     color: black;
   }
   .modal-footer {
     grid-area: footer;
     display: flex;
-    padding: 1.5rem;
-    background-color: white; /* Ensure footer has a solid background */
+    padding: var(--modal-footer-padding);
+    background-color: white;
   }
-
-  transition: opacity 0.3s, scale 0.3s, translate 0.3s, filter 0.3s,
-    display 0.3s allow-discrete;
+  
+  transition: 
+    opacity var(--open-anim-duration), 
+    scale var(--open-anim-duration), 
+    translate var(--open-anim-duration), 
+    filter var(--open-anim-duration),
+    display var(--open-anim-duration);
+  transition-behavior: allow-discrete;
   transition-timing-function: var(--ionic-timing-curve);
+
+  .event-details h1.name, .event-details p.location, 
+  .event-details p.date, .calendar-date-widget, 
+  .calendar-date-widget .color-bar, 
+  .calendar-date-widget .month, 
+  .calendar-date-widget .day {
+    animation-timeline: --event-info-timeline;
+    animation-range: 0 25px;
+  }
+}
+
+@keyframes shrinkCal {
+  to {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@keyframes shrinkCalBar {
+  from {
+    margin-bottom: calc(1.125rem - 6px);
+  }
+  to {
+    margin-bottom: calc(0.6875rem - 6px);
+  }
+}
+@keyframes shrinkCalMonth {
+  from {
+    font-size: 0.875rem;
+    line-height: 1.4875rem;
+  }
+  to {
+    font-size: 0.6875rem;
+    line-height: 1.16875rem;
+  }
+}
+@keyframes shrinkCalDay {
+  from {
+    font-size: 2.25rem;
+    font-weight: 900;
+  }
+  to {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+}
+
+@keyframes fadeText {
+  to {
+    opacity: 0;
+    display: none;
+  }
+}
+
+@keyframes shrinkText {
+  from {
+    font-size: 1.125rem;
+    line-height: 1.9125rem;
+  }
+  to {
+    font-size: 0.875rem;
+    line-height: 1.4875rem;
+  }
+}
+
+@keyframes shrinkName {
+  to {
+    font-size: 1.25rem;
+  }
+}
+
+@keyframes shrinkImage {
+  to {
+    max-height: calc(40px + (var(--modal-actions-padding) * 2));
+
+  }
 }
