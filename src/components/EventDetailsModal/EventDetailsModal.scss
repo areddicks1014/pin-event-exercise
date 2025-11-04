@@ -62,6 +62,11 @@ dialog.event-details-modal {
     background-position: top center;
     font-style: italic;
   }
+  .event-category-chip {
+    grid-area: image;
+    place-self: end start;
+    margin: var(--modal-actions-padding) var(--modal-content-padding);
+  }
   .actions {
     grid-area: image;
     display: flex;

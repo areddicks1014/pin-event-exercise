@@ -13,8 +13,10 @@ function EventListItem(props: {event: EventItem, onItemClick: () => void}) {
         <h3>{event.name}</h3>
         <p>{event.time.toLocaleString()}</p>
         <p>{event.location}</p>
+        <span className="event-category-chip">{event.category}</span>
       </div>
       <CalendarDateWidget date={event.time} size="large"></CalendarDateWidget>
+      <span className="event-category-chip">{event.category}</span>
       <div className="pin-icon">
         <span className="material-symbols--push-pin-outline svg-icon"></span>
       </div>

@@ -59,6 +59,9 @@
     grid-area: details;
     place-self: start end;
   }
+  > .event-category-chip {
+    display: none;
+  }
   .pin-icon {
     display: none;
   }
@@ -98,6 +101,15 @@
         font-size: 0.875rem;
         line-height: 1.4875rem;
       }
+      .event-category-chip {
+        display: none;
+      }
+    }
+    > .event-category-chip {
+      display: flex;
+      grid-area: img;
+      place-self: end start;
+      margin: var(--padding-inline);
     }
     .calendar-date-widget {
       grid-area: img;

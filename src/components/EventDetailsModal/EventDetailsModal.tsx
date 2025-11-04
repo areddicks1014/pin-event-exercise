@@ -29,6 +29,7 @@ const EventDetailsModal = forwardRef<HTMLDialogElement, EventDetailsModalProps>(
     return (
         <dialog id={id} ref={ref} className="event-details-modal" onClose={onClose}>
           <img src={event.image} alt={event.name} height={328} width={568}></img>
+          <span className="event-category-chip">{event.category}</span>
           <div className="actions">
             <button className="base pin" onClick={() => onEventPin(event)}>
               {event.pinned ? 

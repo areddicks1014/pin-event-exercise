@@ -1,11 +1,18 @@
 :root {
   --color-gray: #515151;
   --color-green: #32f6c5;
+  --color-blue: #0a0aff;
   --border-color: #d5d5d5;
   --button-bg-color: #ededed;
   --button-content-color: #000;
   --button-hover-bg-color: #dadada;
   --button-focus-ring-color: #0a0aff;
+
+  --color-green-contrast: oklch(from var(--color-green) calc(l - .60) c h);
+  --color-green-light: hsl(from var(--color-green) h 70% 90%);
+  --color-green-faded: hsl(from var(--color-green) h 25% 35%);
+  --color-blue-light: oklch(from var(--color-blue) calc(l + .85) c h);
+  --color-blue-light-contrast: oklch(from var(--color-blue) calc(l - .85) c h);
 
   --ui-border-radius: 16px;
 
@@ -119,6 +126,7 @@
     grid-auto-flow: column;
     grid-auto-columns: 180px;
     overflow-x: auto;
+    border-radius: var(--ui-border-radius);
   }
 }
 
@@ -146,8 +154,14 @@
     font-style: normal;
     font-weight: 500;
     line-height: 1.4875rem;
+    .event-category-chip {
+      display: none;
+    }
   }
   .calendar-date-widget {
+    display: none;
+  }
+  .event-category-chip {
     display: none;
   }
   .pin-icon {
@@ -165,6 +179,30 @@
       height: 14px;
       width: 14px;
     }
+  }
+}
+
+.event-category-chip {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  &:has(.icon) {
+    padding: 0.25rem 0.5rem 0.25rem 1rem;
+  }
+  font-family: "Red Hat Text", sans-serif;
+  font-size: 1rem;
+  line-height: 1rem;
+  text-transform: capitalize;
+  border: 1px solid var(--color-green-faded);
+  border-radius: var(--ui-border-radius);
+  background-color: var(--color-green-light);
+  color: var(--color-green-contrast);
+  &.dark {
+    border: 1px solid var(--color-green-light);
+    background-color: var(--color-green-contrast);
+    color: var(--color-green-light);
   }
 }
 

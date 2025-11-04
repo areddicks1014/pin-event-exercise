@@ -32,7 +32,7 @@
     margin-bottom: calc(1.125rem - 6px);
   }
   .month {
-    color: var(--color-gray);
+    color: var(--color-green-faded);
     font-size: var(--cal-month-fs);
     font-weight: var(--cal-month-fw);
     line-height: var(--cal-month-lh);
@@ -40,7 +40,7 @@
     font-family: "Red Hat Text", sans-serif;
   }
   .day {
-    color: black;
+    color: var(--color-green-contrast);
     font-size: var(--cal-day-fs);
     font-weight: var(--cal-day-fw);
     line-height: var(--cal-day-lh);
